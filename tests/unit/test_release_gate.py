@@ -54,7 +54,10 @@ def test_coordinated_source_candidate_cannot_publish(monkeypatch, capsys):
     monkeypatch.setenv("GITHUB_SHA", "0" * 40)
     monkeypatch.setattr(gate, "_api", lambda _path: pytest.fail("must refuse before reading checks"))
     assert gate.gate("1.3.0", "v") == 1
-    assert "registry release refuses coordinated source constraints" in capsys.readouterr().out
+    message = capsys.readouterr().out
+    assert "registry release refuses coordinated source constraints" in message
+    assert "Protocol dependency pinned by this candidate" in message
+    assert "Protocol 1.5.0" not in message
 
 
 def test_uv_source_override_cannot_publish_after_pip_override_removed(tmp_path, monkeypatch, capsys):
