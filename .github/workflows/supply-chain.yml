@@ -126,7 +126,7 @@ jobs:
           test -s pip-audit.json
 
       - name: Install uv for the locked contributor environment
-        uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Verify and install the committed dependency lock
         run: uv sync --locked --all-extras --python 3.12
