@@ -116,7 +116,7 @@ def gate(version: str, tag_prefix: str) -> int:
         print(f"::error::publishing requires the tag {expected_ref}; this run is for {ref or '<no ref>'}")
         return 1
     if (ROOT / ".github/candidate-constraints.txt").exists():
-        print("::error::registry release refuses coordinated source constraints: publish and verify Protocol 1.5.0, remove candidate-constraints.txt, and rerun the required suite first")
+        print("::error::registry release refuses coordinated source constraints: publish and verify the Protocol dependency pinned by this candidate, remove candidate-constraints.txt, and rerun the required suite first")
         return 1
     project_file = ROOT / "pyproject.toml"
     if project_file.exists():

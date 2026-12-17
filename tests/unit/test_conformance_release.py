@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tarfile
@@ -113,5 +114,8 @@ def test_release_workflow_requires_signed_tag_and_provenance() -> None:
 
     assert ".verification.verified" in workflow
     assert 'test "$verified" = "true"' in workflow
-    assert "actions/attest-build-provenance@v2" in workflow
+    assert re.search(
+        r"uses:\s+actions/attest-build-provenance@[0-9a-f]{40}\s+# v2\b",
+        workflow,
+    )
     assert 'tags:\n      - "conformance-v*"' in workflow
