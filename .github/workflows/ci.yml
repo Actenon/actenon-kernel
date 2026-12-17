@@ -15,6 +15,9 @@ defaults:
 env:
   PIP_CONSTRAINT: ${{ github.workspace }}/.github/candidate-constraints.txt
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Python tests (${{ matrix.python-version }})
@@ -26,9 +29,9 @@ jobs:
         python-version: ["3.10", "3.11", "3.12"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -79,8 +82,8 @@ jobs:
     name: Required-check names exist
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - run: python -m pip install pyyaml
@@ -104,8 +107,8 @@ jobs:
     env:
       ACTENON_TEST_POSTGRES_DSN: postgresql://postgres:actenon-ci@localhost:5432/actenon
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Install
@@ -127,9 +130,9 @@ jobs:
         working-directory: sdk/typescript
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
           cache: npm
@@ -172,14 +175,14 @@ jobs:
     name: Go verifier SDK (standalone, pinned)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Read the sdk-go pin
         id: pin
         run: |
           python3 -c "import json; p=json.load(open('sdk/standalone-sdk-pins.json'))['sdk-go']; print('repository=' + p['repository']); print('sha=' + p['sha'])" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: ${{ steps.pin.outputs.repository }}
           ref: ${{ steps.pin.outputs.sha }}
@@ -191,7 +194,7 @@ jobs:
       - name: Vendored kernel vectors match this kernel
         run: python3 scripts/check_standalone_sdk_fixtures.py _sdk/sdk-go
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version-file: _sdk/sdk-go/go.mod
           cache: false
@@ -211,14 +214,14 @@ jobs:
     name: Rust verifier SDK (standalone, pinned)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Read the sdk-rust pin
         id: pin
         run: |
           python3 -c "import json; p=json.load(open('sdk/standalone-sdk-pins.json'))['sdk-rust']; print('repository=' + p['repository']); print('sha=' + p['sha'])" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: ${{ steps.pin.outputs.repository }}
           ref: ${{ steps.pin.outputs.sha }}
@@ -230,7 +233,7 @@ jobs:
       - name: Vendored kernel vectors match this kernel
         run: python3 scripts/check_standalone_sdk_fixtures.py _sdk/sdk-rust
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - name: Test sdk-rust and its vendored vectors against this kernel
         working-directory: _sdk/sdk-rust
