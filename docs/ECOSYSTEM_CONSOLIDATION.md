@@ -21,14 +21,10 @@ Actenon/sdk-rust candidate is the canonical SDK; no embedded Rust tree is restor
 
 ## Candidate checks and registry release
 
-Package minimum is Protocol 1.5.0, wire 1.2.0. Until it is genuinely published,
-CI's `.github/candidate-constraints.txt` installs the immutable merged Protocol
-commit `eba78d3dbd41a0b6c86166ece0f34cc8d7b7a002`. This is coordinated-source testing,
-not registry-consumer evidence. Every existing required check remains required.
-The release gate refuses all publication while that constraints file exists.
-After publishing and independently verifying Protocol 1.5.0, remove the file and
-its workflow references, rerun every required check and repeat clean public-artifact
-consumer verification. No package or tag on this candidate is authorized yet.
+Package minimum is Protocol 1.6.0. Coordinated candidate source constraints are
+removed after the Protocol 1.6.0 tag and PyPI artifact are published and verified.
+Every existing required check remains required, and the release gate refuses
+publication while source constraints or `tool.uv.sources` remain.
 
 SDK vector pins are frozen after the Kernel core is committed, then the Kernel
 pins those tested SDK commits. This avoids a circular commit-pin dependency.
@@ -47,4 +43,4 @@ Protocol contract documentation and its canonical source pin are finalized at `4
 
 The previous `uv.lock` still identified Kernel 0.1.0 and Protocol 1.1.0, although the source and pip-based CI use the unified 1.3/1.5 contract. It also pinned vulnerable cryptography 49.0.0, PyJWT 2.13.0 and urllib3 2.7.0. The coordinated lock now resolves Kernel 1.3.0, Protocol 1.5.0 at the canonical source freeze, cryptography 50.0.0, PyJWT 2.15.1 and urllib3 2.8.0. The base and compatibility-extra cryptography floors are >=50, preserving Python 3.10 support.
 
-The locked environment is audited and tested independently of fresh pip resolution in the existing supply-chain gate. The source mapping exists only until Protocol 1.5.0 is public; publication refuses either remaining pip constraints or `tool.uv.sources`. Dependabot's automatic public-registry update still cannot resolve the project before Protocol publication; its failure is preserved and is not a substitute for the locked-environment audit.
+The locked environment is audited and tested independently of fresh pip resolution in the existing supply-chain gate. The public lock resolves Protocol 1.6.0 from PyPI; publication refuses either remaining pip constraints or `tool.uv.sources`.

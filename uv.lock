@@ -51,7 +51,7 @@ postgres = [
 
 [package.metadata]
 requires-dist = [
-    { name = "actenon-protocol", git = "https://github.com/Actenon/actenon-protocol?rev=a2e0e08fcd24b71eb1668204ba6bed00e4c63551" },
+    { name = "actenon-protocol", specifier = ">=1.6.0,<2" },
     { name = "boto3", marker = "extra == 'aws'", specifier = ">=1.34" },
     { name = "boto3", marker = "extra == 'dev'", specifier = ">=1.34" },
     { name = "build", marker = "extra == 'dev'" },
@@ -72,7 +72,11 @@ provides-extras = ["asymmetric", "aws", "dev", "fastapi", "langchain", "mcp", "p
 [[package]]
 name = "actenon-protocol"
 version = "1.6.0"
-source = { git = "https://github.com/Actenon/actenon-protocol?rev=a2e0e08fcd24b71eb1668204ba6bed00e4c63551#a2e0e08fcd24b71eb1668204ba6bed00e4c63551" }
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cf/44/311f5504c1166706cd69a3eda186b6c77216c45e24fc79d21061c527652a/actenon_protocol-1.6.0.tar.gz", hash = "sha256:2c67e37af2471f06a0b4240361515c57fc0e612b9d43d1fd450afcf3f33922d2", size = 64102, upload-time = "2026-12-17T20:02:37.622Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/4c/7a1a139df882c0df16687be7a0e6e27c25210f06ab2ed17123a108955a8d/actenon_protocol-1.6.0-py3-none-any.whl", hash = "sha256:a10c9b9c5d6050cf168adc8c21cfe208c095757afb349656a5a46e15ea8bb5f8", size = 73615, upload-time = "2026-12-17T20:02:36.586Z" },
+]
 
 [[package]]
 name = "annotated-doc"
