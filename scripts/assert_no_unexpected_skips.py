@@ -19,6 +19,8 @@ import xml.etree.ElementTree as ET
 ALLOWED_SKIPS = {
     ("", "tests.integration.test_adapters_langchain"):
         "langchain extra requires Python 3.11+; the module is exercised on Python 3.11 and 3.12",
+    ("", "examples.protected_langchain_finance_agent.test_protected_langchain_finance_agent"):
+        "langchain extra requires Python 3.11+; the example is exercised on Python 3.11 and 3.12",
     ("tests.security.test_operation_idempotency.ReconciliationTests", "test_5_unauthorised_reconciliation_is_denied"):
         "reconciliation module not implemented (Phase 4B); the test documents the gap",
     ("tests.security.test_operation_idempotency.ReconciliationTests", "test_6_reconciliation_cannot_mutate_original_action"):
