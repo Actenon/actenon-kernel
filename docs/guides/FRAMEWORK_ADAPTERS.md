@@ -21,6 +21,9 @@ choosing which framework operations to protect.
 Install only the adapters used by the application:
 
 ```bash
+
+The LangChain extra requires Python 3.11 or newer because LangChain Core
+1.9.5+ uses the dependency line that avoids the unfixed `orjson` advisory.bash
 python -m pip install "actenon-kernel[fastapi]"
 python -m pip install "actenon-kernel[langchain]"
 python -m pip install "actenon-kernel[mcp]"
