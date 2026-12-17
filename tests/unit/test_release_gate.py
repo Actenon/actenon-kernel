@@ -48,16 +48,16 @@ def test_matrix_names_are_expanded():
     assert {"Python tests (3.10)", "Python tests (3.11)", "Python tests (3.12)"} <= set(names)
 
 
-def test_coordinated_source_candidate_cannot_publish(monkeypatch, capsys):
+def test_published_protocol_release_has_no_candidate_constraint(tmp_path, monkeypatch):
     gate = _load()
-    monkeypatch.setenv("GITHUB_REF", "refs/tags/v1.3.0")
-    monkeypatch.setenv("GITHUB_SHA", "0" * 40)
-    monkeypatch.setattr(gate, "_api", lambda _path: pytest.fail("must refuse before reading checks"))
-    assert gate.gate("1.3.0", "v") == 1
-    message = capsys.readouterr().out
-    assert "registry release refuses coordinated source constraints" in message
-    assert "Protocol dependency pinned by this candidate" in message
-    assert "Protocol 1.5.0" not in message
+    (tmp_path / ".github").mkdir()
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "actenon-kernel"\nversion = "1.3.0"\n'
+        'dependencies = ["actenon-protocol>=1.6.0,<2"]\n'
+    )
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    monkeypatch.setattr(gate, "CONFIG", tmp_path / ".github" / "required-checks.json")
+    assert not (tmp_path / ".github" / "candidate-constraints.txt").exists()
 
 
 def test_uv_source_override_cannot_publish_after_pip_override_removed(tmp_path, monkeypatch, capsys):

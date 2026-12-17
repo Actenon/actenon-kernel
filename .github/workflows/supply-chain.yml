@@ -25,10 +25,6 @@ permissions:
   id-token: write
   attestations: write
 
-# Temporary immutable input while Protocol 1.6.0 awaits registry publication.
-env:
-  PIP_CONSTRAINT: ${{ github.workspace }}/.github/candidate-constraints.txt
-
 jobs:
   sbom:
     name: Generate SBOM (CycloneDX)

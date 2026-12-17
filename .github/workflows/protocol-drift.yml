@@ -22,10 +22,6 @@ on:
     # Nightly drift check against the pinned protocol version.
     - cron: "0 4 * * *"
 
-# Temporary immutable input while Protocol 1.6.0 awaits registry publication.
-env:
-  PIP_CONSTRAINT: ${{ github.workspace }}/.github/candidate-constraints.txt
-
 permissions:
   contents: read
 

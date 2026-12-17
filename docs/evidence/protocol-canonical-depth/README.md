@@ -31,7 +31,7 @@ SAFE_REJECT results. This is not universal numeric parity.
 
 ## Reproduction and actual results
 
-- `PIP_CONSTRAINT="$PWD/.github/candidate-constraints.txt" PYTHONPATH=. python -m pytest -q -rs`: **973 passed, 5 existing skips, 323 subtests passed** (`full-after-pinned.log/xml`). Three skips require the real PostgreSQL CI job; two existing reconciliation placeholders remain unimplemented.
+- Coordinated source rehearsal: **973 passed, 5 existing skips, 323 subtests passed** (`full-after-pinned.log/xml`). Three skips require the real PostgreSQL CI job; two existing reconciliation placeholders remain unimplemented.
 - In `sdk/typescript`, `npm ci; npm test; npm run check; npm run build`: **96 tests passed**, typecheck/build passed. `typescript-full-parity-after.log` is the final suite.
 - `uv lock --check`: resolves the exact Protocol pin. All active pyproject, lock and CI constraint pins match.
 - Set `ACTENON_PARITY_RESULTS` when running the raw-corpus tests to write every case's decision and canonical hash. `raw-corpus-after.json` and `typescript-raw-after.json` preserve this run.
