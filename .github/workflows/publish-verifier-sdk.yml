@@ -56,7 +56,7 @@ jobs:
         run: npm pack --pack-destination "$RUNNER_TEMP/pkg"
       - name: The packed tarball passes the shared verifier vectors in plain Node
         run: bash ../../scripts/verify_published.sh ts "$(ls "$RUNNER_TEMP"/pkg/actenon-verifier-sdk-*.tgz)"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: verifier-sdk-tarball
           path: ${{ runner.temp }}/pkg/
