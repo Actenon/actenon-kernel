@@ -84,9 +84,21 @@ invariants unchanged.
 
 ## Coordinated ecosystem staging for `1.3.0` (2026-10-28 run)
 
-**Severity:** NOTE — staged candidate version (`RELEASE_READY` after final required checks; tag `v1.3.0` and PyPI publication remain the release action).
+**Severity:** NOTE — staged candidate version (`RELEASE_BLOCKED` until required checks and release sign-off pass).
 **Where:** `pyproject.toml` (`version = "1.3.0"`) and `scripts/check_version_coherence.py`
-**Observed:** `1.3.0` is staged on `main` while downstream candidate verification completes. Protocol 1.6.0 is published on PyPI and is now resolved by the public lock. The temporary Git source constraint and pip constraint file have been removed. The release gate still requires `v1.3.0` to be tagged from `main` and all required checks to pass on that commit.
+**Observed:** `1.3.0` is staged on `main` while downstream candidate verification completes. Protocol 1.6.0 is published on PyPI and is now resolved by the public lock. The temporary Git source constraint and pip constraint file have been removed. The release gate still requires `v1.3.0` to be tagged from `main`, all required checks to pass on that commit, and an explicit release sign-off.
+
+```version-waiver
+{
+  "package": "actenon-kernel",
+  "staged_version": "1.3.0",
+  "published_version": "1.2.1",
+  "status": "RELEASE_BLOCKED",
+  "owner": "rossbuckley1990-hash",
+  "reason": "Protocol 1.6.0 is public and the source override is removed; Kernel 1.3.0 remains blocked pending merged required checks and explicit release sign-off.",
+  "expires_at": "2026-12-31"
+}
+```
 
 **Resolution:** Protocol 1.6.0 is published on PyPI, Kernel's public lock now uses
 the registry source, and all temporary source constraints have been removed.

@@ -171,7 +171,7 @@ def test_kernel_version_coherence_requires_structured_waiver(tmp_path: Path) -> 
         Version("1.3.0"),
         Version("1.2.1"),
         findings_path=findings,
-        today=date(2026, 10, 28),
+        today=date.today(),
     )
     assert ok is False
 
@@ -181,7 +181,7 @@ def test_kernel_version_coherence_requires_structured_waiver(tmp_path: Path) -> 
         Version("1.3.0"),
         Version("1.2.1"),
         findings_path=repo_findings,
-        today=date(2026, 10, 28),
+        today=date.today(),
     )
     assert ok_repo is True
     assert isinstance(info_repo, dict)
